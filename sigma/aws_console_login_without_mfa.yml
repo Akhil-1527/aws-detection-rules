@@ -1,0 +1,24 @@
+title: AWS Console Login Without MFA
+id: 5c1d2e7a-9b34-4f10-8a21-7d4e6f0b1c02
+status: stable
+description: Detects a successful console sign-in where MFA was not used.
+references:
+  - https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html
+author: Akhil CH
+date: 2025/10/11
+tags:
+  - attack.initial_access
+  - attack.t1078
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: ConsoleLogin
+    responseElements.ConsoleLogin: Success
+  filter:
+    additionalEventData.MFAUsed: 'Yes'
+  condition: selection and not filter
+falsepositives:
+  - SSO / federated logins where MFA is enforced upstream
+level: high

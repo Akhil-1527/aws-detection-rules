@@ -1,0 +1,24 @@
+title: AWS Console Login Failure
+id: 5c1d2e7a-9b34-4f10-8a21-7d4e6f0b1c03
+status: experimental
+description: >
+  Detects failed AWS console sign-ins. On its own this is low signal; pair with
+  a correlation rule to alert on bursts (credential stuffing / brute force).
+references:
+  - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-user-identity.html
+author: Akhil CH
+date: 2025/10/11
+tags:
+  - attack.credential_access
+  - attack.t1110
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: ConsoleLogin
+    responseElements.ConsoleLogin: Failure
+  condition: selection
+falsepositives:
+  - Users mistyping passwords
+level: low
