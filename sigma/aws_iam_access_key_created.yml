@@ -1,0 +1,24 @@
+title: AWS IAM Access Key Created
+id: 5c1d2e7a-9b34-4f10-8a21-7d4e6f0b1c04
+status: stable
+description: >
+  Detects creation of a programmatic access key. Watch for keys created for a
+  user other than the caller, which enables lateral movement / persistence.
+references:
+  - https://attack.mitre.org/techniques/T1098/001/
+author: Akhil CH
+date: 2025/10/14
+tags:
+  - attack.persistence
+  - attack.t1098.001
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: iam.amazonaws.com
+    eventName: CreateAccessKey
+  condition: selection
+falsepositives:
+  - Routine key rotation by the user themselves
+level: medium

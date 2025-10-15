@@ -1,0 +1,22 @@
+title: AWS IAM User Created
+id: 5c1d2e7a-9b34-4f10-8a21-7d4e6f0b1c06
+status: stable
+description: Detects creation of a new IAM user, a common persistence mechanism.
+references:
+  - https://attack.mitre.org/techniques/T1136/003/
+author: Akhil CH
+date: 2025/10/14
+tags:
+  - attack.persistence
+  - attack.t1136.003
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: iam.amazonaws.com
+    eventName: CreateUser
+  condition: selection
+falsepositives:
+  - Approved provisioning workflows
+level: low
