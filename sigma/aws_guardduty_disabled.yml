@@ -1,0 +1,27 @@
+title: AWS GuardDuty Disabled
+id: 5c1d2e7a-9b34-4f10-8a21-7d4e6f0b1c08
+status: stable
+description: >
+  Detects disabling or deletion of a GuardDuty detector, or suspension of its
+  data sources — defense evasion to reduce detection coverage.
+references:
+  - https://attack.mitre.org/techniques/T1562/001/
+author: Akhil CH
+date: 2025/10/17
+tags:
+  - attack.defense_evasion
+  - attack.t1562.001
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: guardduty.amazonaws.com
+    eventName:
+      - DeleteDetector
+      - UpdateDetector
+      - StopMonitoringMembers
+  condition: selection
+falsepositives:
+  - Account decommissioning
+level: high
