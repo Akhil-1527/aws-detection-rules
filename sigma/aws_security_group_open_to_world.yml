@@ -1,0 +1,28 @@
+title: AWS Security Group Opened to the Internet
+id: 5c1d2e7a-9b34-4f10-8a21-7d4e6f0b1c09
+status: stable
+description: >
+  Detects an ingress rule authorized for 0.0.0.0/0 or ::/0, exposing a service
+  to the entire internet.
+references:
+  - https://attack.mitre.org/techniques/T1190/
+author: Akhil CH
+date: 2025/10/20
+tags:
+  - attack.initial_access
+  - attack.t1190
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: ec2.amazonaws.com
+    eventName: AuthorizeSecurityGroupIngress
+  world:
+    requestParameters|contains:
+      - '0.0.0.0/0'
+      - '::/0'
+  condition: selection and world
+falsepositives:
+  - Intentionally public endpoints (e.g. 80/443 on a load balancer)
+level: medium

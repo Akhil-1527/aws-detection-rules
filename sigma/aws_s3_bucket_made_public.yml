@@ -1,0 +1,33 @@
+title: AWS S3 Bucket Made Public
+id: 5c1d2e7a-9b34-4f10-8a21-7d4e6f0b1c0a
+status: stable
+description: >
+  Detects changes that can expose an S3 bucket: relaxing the public access
+  block, or writing a public-read ACL or bucket policy.
+references:
+  - https://attack.mitre.org/techniques/T1530/
+author: Akhil CH
+date: 2025/10/20
+tags:
+  - attack.collection
+  - attack.t1530
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: s3.amazonaws.com
+    eventName:
+      - PutBucketAcl
+      - PutBucketPolicy
+      - DeletePublicAccessBlock
+      - PutBucketPublicAccessBlock
+  public_marker:
+    requestParameters|contains:
+      - 'AllUsers'
+      - '"Effect":"Allow","Principal":"*"'
+      - '"BlockPublicAcls":false'
+  condition: selection and public_marker
+falsepositives:
+  - Deliberately public static-website buckets
+level: medium
