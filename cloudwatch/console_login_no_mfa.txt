@@ -1,0 +1,4 @@
+# Successful console logins without MFA
+fields @timestamp, userIdentity.arn, sourceIPAddress, awsRegion
+| filter eventName = "ConsoleLogin" and responseElements.ConsoleLogin = "Success" and additionalEventData.MFAUsed != "Yes"
+| sort @timestamp desc

@@ -1,0 +1,6 @@
+# Unauthorized / denied API calls, ranked by source — possible recon or brute force
+fields @timestamp, userIdentity.arn, eventName, errorCode, sourceIPAddress
+| filter errorCode like /AccessDenied|UnauthorizedOperation/
+| stats count(*) as denials by userIdentity.arn, sourceIPAddress
+| sort denials desc
+| limit 50
