@@ -2,8 +2,8 @@
 
 Detection-as-code for AWS. A library of [Sigma](https://github.com/SigmaHQ/sigma)
 rules (plus ready-to-run CloudWatch Logs Insights queries) for the attacker
-behaviour worth alerting on in CloudTrail — version-controlled, reviewed, and
-validated in CI like any other code.
+behaviour worth alerting on in CloudTrail. The rules are version-controlled,
+reviewed, and validated in CI like any other code.
 
 These are the defensive half of my
 [cloudtrail-hunter](https://github.com/Akhil-1527/cloudtrail-hunter): that tool
@@ -30,7 +30,7 @@ detections in a SIEM.
 ```
 sigma/        Sigma detection rules (vendor-neutral YAML)
 cloudwatch/   CloudWatch Logs Insights queries (paste-and-run)
-scripts/      validate_rules.py — structural CI check for the rules
+scripts/      validate_rules.py (structural CI check for the rules)
 ```
 
 ## Using the rules

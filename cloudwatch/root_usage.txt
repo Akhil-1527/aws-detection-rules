@@ -1,4 +1,4 @@
-# Root account usage — CloudWatch Logs Insights (run against the CloudTrail log group)
+# Root account usage (CloudWatch Logs Insights, run against the CloudTrail log group)
 fields @timestamp, userIdentity.arn, sourceIPAddress, eventName, awsRegion
 | filter userIdentity.type = "Root" and ispresent(userIdentity.invokedBy) = 0 and eventType != "AwsServiceEvent"
 | sort @timestamp desc

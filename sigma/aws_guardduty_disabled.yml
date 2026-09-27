@@ -3,7 +3,7 @@ id: 5c1d2e7a-9b34-4f10-8a21-7d4e6f0b1c08
 status: stable
 description: >
   Detects disabling or deletion of a GuardDuty detector, or suspension of its
-  data sources — defense evasion to reduce detection coverage.
+  data sources, a defense-evasion move that reduces detection coverage.
 references:
   - https://attack.mitre.org/techniques/T1562/001/
 author: Akhil CH
